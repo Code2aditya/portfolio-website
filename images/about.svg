@@ -1,0 +1,16 @@
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#grad2)" />
+  <rect x="50" y="50" width="300" height="200" fill="white" opacity="0.8" rx="10"/>
+  <rect x="70" y="70" width="60" height="40" fill="#3b82f6" opacity="0.6" rx="5"/>
+  <rect x="140" y="70" width="60" height="40" fill="#8b5cf6" opacity="0.6" rx="5"/>
+  <rect x="210" y="70" width="60" height="40" fill="#10b981" opacity="0.6" rx="5"/>
+  <rect x="280" y="70" width="60" height="40" fill="#f59e0b" opacity="0.6" rx="5"/>
+  <text x="200" y="300" text-anchor="middle" fill="white" font-size="16" font-family="Arial, sans-serif" font-weight="bold">About Me</text>
+  <text x="200" y="320" text-anchor="middle" fill="white" font-size="12" font-family="Arial, sans-serif">Working on projects</text>
+</svg>

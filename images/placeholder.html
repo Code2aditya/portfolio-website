@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Placeholder Images</title>
+</head>
+<body>
+    <script>
+        // Create placeholder image function
+        function createPlaceholder(width, height, text, filename) {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#3b82f6');
+            gradient.addColorStop(1, '#8b5cf6');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+            
+            // Text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold ' + Math.min(width/10, 24) + 'px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, width/2, height/2);
+            
+            // Download
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        // Generate all needed images
+        setTimeout(() => {
+            createPlaceholder(400, 400, 'Profile Picture', 'profile.jpg');
+            createPlaceholder(400, 400, 'About Me', 'about.jpg');
+            createPlaceholder(600, 400, 'E-commerce Platform', 'project1.jpg');
+            createPlaceholder(600, 400, 'Task Management App', 'project2.jpg');
+            createPlaceholder(600, 400, 'Design System', 'project3.jpg');
+        }, 1000);
+    </script>
+    
+    <h1>Placeholder Images Generator</h1>
+    <p>This will generate placeholder images for the portfolio. Check your downloads folder.</p>
+</body>
+</html>
